@@ -94,8 +94,10 @@
       background: #000000;
       border: 1px solid rgba(255, 255, 255, 0.12);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 12px 36px rgba(0, 0, 0, 0.45);
-      width: 232px;
-      max-width: calc(100vw - 24px);
+      top: max(10px, env(safe-area-inset-top));
+      width: min(216px, calc(100vw - 24px));
+      max-width: calc(100vw - 20px);
+      max-height: calc(100vh - 24px);
       border-radius: 9999px;
       transition:
         width 0.52s cubic-bezier(0.34, 1.45, 0.64, 1),
@@ -104,7 +106,7 @@
         box-shadow 0.4s ease;
     }
     #global-dynamic-island.di-expanded {
-      width: min(380px, calc(100vw - 20px));
+      width: min(368px, calc(100vw - 20px));
       border-radius: 30px;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 24px 60px rgba(0, 0, 0, 0.58);
     }
@@ -248,7 +250,7 @@
   <!-- ===================================================================== -->
   <!-- 全新人机验证：环保滑动移出充电头 (非九宫格，滑动解锁)                    -->
   <!-- ===================================================================== -->
-  <div id="fan-gate" class="fixed inset-0 z-[100] flex items-center justify-center p-4 pt-16 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+  <div id="fan-gate" class="fixed inset-0 z-[100] flex items-center justify-center p-4 pt-[76px] overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="gate-title">
     <div id="gate-card" class="liquid-glass-strong w-full max-w-sm rounded-3xl overflow-hidden">
       <div class="bg-[#DE5833] text-white px-5 py-4 flex items-center gap-3">
         <img src="data:image/jpeg;base64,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" alt="AppleDuckGo" class="w-10 h-10 rounded-full border-2 border-white object-cover shrink-0 shadow" />
@@ -304,7 +306,7 @@
   <!-- ===================================================================== -->
   <!-- TOP HEADER BAR (完全参照图一 DuckDuckGo 顶部栏布局 + 红绿灯 + 返回)    -->
   <!-- ===================================================================== -->
-  <header id="home-top-bar" class="w-full px-3 sm:px-6 pt-14 pb-3 flex flex-wrap md:flex-nowrap items-center justify-between gap-3 relative z-30">
+  <header id="home-top-bar" class="w-full px-3 sm:px-6 pt-[76px] pb-3 flex flex-wrap md:flex-nowrap items-center justify-between gap-3 relative z-30">
     <!-- Left: Traffic Lights + Back + Fig2 Duck Logo + AppleDuckGo -->
     <div class="flex items-center gap-2 shrink-0">
       <div class="traffic-pill inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full">
@@ -322,7 +324,7 @@
     </div>
 
     <!-- Center: 图一风格药丸搜索框（右侧内嵌 搜索 + Duck.ai 按钮） -->
-    <form id="home-search-form" class="w-full md:flex-1 md:max-w-xl order-3 md:order-2 relative">
+    <form id="home-search-form" class="w-full md:flex-1 md:max-w-xl order-3 md:order-2 md:mt-2 relative">
       <div class="liquid-glass-strong flex items-center rounded-full pl-4 pr-1.5 py-1.5 transition">
         <input id="home-input" type="text" autocomplete="off" placeholder="私密搜索（支持 !a 官网 / !s 支持 / !ios 桌面）" class="flex-1 text-sm text-[#222222] placeholder-slate-400 focus:outline-none bg-transparent min-w-0" />
         <button id="home-clear-btn" type="button" class="hidden text-slate-400 hover:text-slate-700 mx-1.5" aria-label="清空">
@@ -458,7 +460,7 @@
       <div class="hos-blob-c absolute -bottom-24 left-[20%] w-[60vw] h-[52vw] max-w-[700px] max-h-[620px] rounded-full bg-cyan-200/45 blur-[105px]"></div>
     </div>
 
-    <header class="sticky top-0 z-20 px-4 sm:px-6 pt-14 pb-2.5 flex items-center justify-between gap-2 liquid-glass border-b border-white/80 text-xs text-slate-800">
+    <header class="sticky top-0 z-20 px-4 sm:px-6 pt-[72px] pb-2.5 flex items-center justify-between gap-2 liquid-glass border-b border-white/80 text-xs text-slate-800">
       <div class="flex items-center gap-2 min-w-0">
         <div class="traffic-pill inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full shrink-0">
           <button type="button" id="harmony-exit-btn" title="退出桌面" class="traffic-dot w-2.5 h-2.5 rounded-full bg-[#ff5f57]"></button>
@@ -550,7 +552,7 @@
   <!-- ===================================================================== -->
   <section id="serp-view" class="hidden flex-1 flex flex-col">
     <header class="sticky top-0 z-30 liquid-glass border-b border-white/80">
-      <div class="max-w-6xl mx-auto px-3 sm:px-6 pt-14 pb-2.5 flex flex-wrap sm:flex-nowrap items-center gap-2 sm:gap-3">
+      <div class="max-w-6xl mx-auto px-3 sm:px-6 pt-[72px] pb-2.5 flex flex-wrap sm:flex-nowrap items-center gap-2 sm:gap-3">
         <div class="flex items-center gap-1.5 shrink-0">
           <div class="traffic-pill inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full">
             <button type="button" id="serp-close-dot" title="返回首页" class="traffic-dot w-2.5 h-2.5 rounded-full bg-[#ff5f57]"></button>
@@ -627,7 +629,7 @@
   <!-- APPLE 支持页面                                                         -->
   <!-- ===================================================================== -->
   <section id="apple-support-page" class="hidden fixed inset-0 z-[85] bg-sky-50/90 backdrop-blur-2xl text-slate-900 overflow-y-auto flex-col">
-    <header class="sticky top-0 z-20 liquid-glass border-b border-white/80 px-4 pt-14 pb-3">
+    <header class="sticky top-0 z-20 liquid-glass border-b border-white/80 px-4 pt-[72px] pb-3">
       <div class="max-w-4xl mx-auto flex items-center justify-between gap-2">
         <div class="flex items-center gap-2 min-w-0">
           <div class="traffic-pill inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full shrink-0">
@@ -708,7 +710,7 @@
 
   <!-- 内置 Safari 浏览器 Modal -->
   <div id="site-viewer" class="fixed inset-0 z-[90] hidden bg-slate-950/75 backdrop-blur-md flex-col">
-    <div class="liquid-glass border-b border-white/80 px-4 pt-14 pb-2.5 flex items-center justify-between gap-2">
+    <div class="liquid-glass border-b border-white/80 px-4 pt-[72px] pb-2.5 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2 min-w-0">
         <div class="traffic-pill inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full shrink-0">
           <button type="button" id="viewer-close-btn" title="关闭" class="traffic-dot w-2.5 h-2.5 rounded-full bg-[#ff5f57]"></button>
@@ -757,7 +759,7 @@
 
   <!-- App Store 五星信仰墙 -->
   <div id="reviews-page" class="fixed inset-0 z-[80] hidden bg-slate-950/75 backdrop-blur-2xl text-zinc-100 overflow-y-auto">
-    <header class="sticky top-0 z-10 liquid-glass-dark border-b border-white/15 pt-14">
+    <header class="sticky top-0 z-10 liquid-glass-dark border-b border-white/15 pt-[72px]">
       <div class="max-w-4xl mx-auto px-4 pb-3 flex items-center gap-2">
         <div class="traffic-pill inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full shrink-0">
           <button type="button" id="rev-back-btn" title="关闭" class="traffic-dot w-2.5 h-2.5 rounded-full bg-[#ff5f57]"></button>
@@ -810,7 +812,7 @@
 
   <!-- 库克刀法参数表 -->
   <div id="specs-page" class="fixed inset-0 z-[80] hidden bg-slate-950/75 backdrop-blur-2xl text-zinc-100 overflow-y-auto">
-    <header class="sticky top-0 z-10 liquid-glass-dark border-b border-white/15 pt-14">
+    <header class="sticky top-0 z-10 liquid-glass-dark border-b border-white/15 pt-[72px]">
       <div class="max-w-3xl mx-auto px-4 pb-3 flex items-center gap-2">
         <div class="traffic-pill inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full shrink-0">
           <button type="button" id="specs-back-btn" title="关闭" class="traffic-dot w-2.5 h-2.5 rounded-full bg-[#ff5f57]"></button>
